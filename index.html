@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Missão Galáctica ✨</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+
+body{
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+color:#fff;
+overflow:hidden;
+background:#000;
+}
+
+/* FUNDO IMAGEM */
+.bg{
+position:fixed;
+inset:0;
+background-image:url("https://images.unsplash.com/photo-1534796636912-3b95b3ab5986");
+background-size:cover;
+background-position:center;
+filter:brightness(.35) contrast(1.2);
+z-index:-3;
+transform:scale(1.1);
+}
+
+/* overlay escuro */
+.overlay{
+position:fixed;
+inset:0;
+background:radial-gradient(circle,rgba(0,0,0,.4),rgba(0,0,0,.92));
+z-index:-2;
+}
+
+/* STARS */
+.star{
+position:absolute;
+background:#fff;
+border-radius:50%;
+opacity:.6;
+animation:twinkle 3s infinite;
+}
+@keyframes twinkle{50%{opacity:.15}}
+
+/* START */
+.start{
+position:fixed;
+inset:0;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+background:rgba(0,0,0,.92);
+z-index:10;
+text-align:center;
+padding:20px;
+}
+.start h1{font-size:2.4rem;margin-bottom:10px}
+.start button{
+padding:12px 24px;
+border:none;
+border-radius:12px;
+background:#7c4dff;
+color:#fff;
+font-size:1.1rem;
+cursor:pointer;
+transition:.25s;
+}
+.start button:hover{transform:scale(1.05)}
+
+/* GAME */
+.container{
+width:100%;
+max-width:520px;
+text-align:center;
+padding:20px;
+}
+
+.progress{margin-bottom:10px}
+
+.game{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:10px;
+margin-top:15px;
+}
+
+.card{
+height:75px;
+border-radius:14px;
+background:rgba(255,255,255,.08);
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:1.8rem;
+cursor:pointer;
+transition:.2s;
+backdrop-filter:blur(6px);
+}
+.card:hover{transform:scale(1.05)}
+.card.flipped{background:rgba(255,255,255,.2)}
+.card.matched{background:rgba(0,255,140,.25);pointer-events:none}
+
+/* MSG */
+.msg{
+margin-top:12px;
+padding:10px;
+border-radius:10px;
+background:rgba(255,255,255,.08);
+min-height:50px;
+display:flex;
+align-items:center;
+justify-content:center;
+}
+
+/* POPUP ACERTO */
+.popup{
+position:fixed;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%) scale(.5);
+background:rgba(0,0,0,.85);
+padding:20px 30px;
+border-radius:15px;
+font-size:1.4rem;
+text-align:center;
+opacity:0;
+transition:.25s;
+z-index:999;
+border:2px solid #7c4dff;
+}
+.popup.show{
+opacity:1;
+transform:translate(-50%,-50%) scale(1.2);
+}
+
+/* FINAL */
+.final{
+position:fixed;
+inset:0;
+background:rgba(0,0,0,.95);
+display:none;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+text-align:center;
+padding:25px;
+}
+.final h1{font-size:3rem;margin-bottom:10px}
+.final p{
+max-width:700px;
+line-height:1.8;
+font-size:1.15rem;
+}
+
+/* CONFETTI */
+.confetti{
+position:fixed;
+top:-10px;
+width:8px;
+height:8px;
+animation:fall linear forwards;
+}
+@keyframes fall{
+to{transform:translateY(110vh) rotate(720deg);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg"></div>
+<div class="overlay"></div>
+
+<div class="start" id="start">
+<h1>🌌 Missão Galáctica</h1>
+<p style="opacity:.7;margin-bottom:15px">Encontre os pares e desbloqueie a surpresa</p>
+<button onclick="startGame()">INICIAR</button>
+</div>
+
+<div class="container">
+<div class="progress" id="progress">0 / 8 pares</div>
+<div class="game" id="game"></div>
+<div class="msg" id="msg">Clique para começar</div>
+</div>
+
+<div class="popup" id="popup"></div>
+
+<div class="final" id="final">
+<h1>🎉 Feliz Aniversário, Prima! 🎉</h1>
+
+<p>
+Hoje é um dia muito especial, porque você completa <strong>16 anos</strong>. 💜✨
+<br><br>
+
+Parabéns por mais um ano de vida! Que Deus continue iluminando cada passo do seu caminho, enchendo sua vida de saúde, felicidade, paz e muitas conquistas.
+
+Você é uma pessoa muito especial e merece viver momentos inesquecíveis, realizar seus sonhos e receber todo o carinho do mundo. Nunca deixe de acreditar em você e no seu potencial, porque um futuro incrível espera por você.
+
+Que este novo ciclo seja cheio de sorrisos, novas experiências, amizades verdadeiras e muitas bênçãos. Aproveite cada momento dos seus 16 anos e nunca perca esse brilho que faz você ser quem é.
+
+Obrigado por chegar até o final dessa pequena missão galáctica. Ela foi feita especialmente para você, como uma forma diferente de dizer o quanto desejo que o seu aniversário seja incrível.
+
+🎂 Feliz aniversário, prima! 🎂
+
+Que Deus abençoe sempre a sua vida e que todos os seus sonhos possam se realizar. 💜🚀✨
+
+<br><br>
+
+<strong>Com carinho,<br>Seu primo, Ronilson.</strong>
+</p>
+</div>
+
+<script>
+
+const emojis=["⭐","⭐","🌌","🌌","🎂","🎂","🎉","🎉","🚀","🚀","💜","💜","🎁","🎁","✨","✨"];
+
+const msgs={
+"⭐":"Você ilumina tudo ao redor.",
+"🌌":"Você é o próprio universo.",
+"🎂":"Hoje é seu dia!",
+"🎉":"Festa liberada!",
+"🚀":"Você vai muito longe.",
+"💜":"Você é especial.",
+"🎁":"Surpresa boa chegando.",
+"✨":"Nunca pare de brilhar."
+};
+
+let first=null, second=null, lock=false, pairs=0;
+
+function startGame(){
+document.getElementById("start").style.display="none";
+createBoard();
+}
+
+function createBoard(){
+const game=document.getElementById("game");
+game.innerHTML="";
+pairs=0;
+update();
+
+emojis.sort(()=>Math.random()-0.5);
+
+emojis.forEach(e=>{
+const c=document.createElement("div");
+c.className="card";
+c.dataset.emoji=e;
+c.textContent="❓";
+c.onclick=()=>flip(c);
+game.appendChild(c);
+});
+}
+
+function flip(card){
+if(lock || card===first) return;
+
+card.textContent=card.dataset.emoji;
+card.classList.add("flipped");
+
+if(!first){
+first=card;
+return;
+}
+
+second=card;
+lock=true;
+
+if(first.dataset.emoji===second.dataset.emoji){
+
+first.classList.add("matched");
+second.classList.add("matched");
+
+pairs++;
+update();
+showPopup(msgs[first.dataset.emoji]);
+
+reset();
+
+if(pairs===8) setTimeout(end,900);
+
+}else{
+
+setTimeout(()=>{
+first.textContent="❓";
+second.textContent="❓";
+first.classList.remove("flipped");
+second.classList.remove("flipped");
+reset();
+},700);
+
+}
+}
+
+function reset(){
+first=null;
+second=null;
+lock=false;
+}
+
+function update(){
+document.getElementById("progress").innerText=`${pairs} / 8 pares`;
+}
+
+function showPopup(text){
+const p=document.getElementById("popup");
+p.innerText=text;
+p.classList.add("show");
+
+setTimeout(()=>p.classList.remove("show"),900);
+}
+
+function end(){
+document.getElementById("final").style.display="flex";
+
+for(let i=0;i<200;i++){
+const c=document.createElement("div");
+c.className="confetti";
+c.style.left=Math.random()*100+"vw";
+c.style.background=`hsl(${Math.random()*360},100%,50%)`;
+c.style.animationDuration=(Math.random()*3+2)+"s";
+document.body.appendChild(c);
+}
+}
+
+/* estrelas */
+for(let i=0;i<120;i++){
+const s=document.createElement("div");
+s.className="star";
+let size=Math.random()*3;
+s.style.width=size+"px";
+s.style.height=size+"px";
+s.style.left=Math.random()*100+"%";
+s.style.top=Math.random()*100+"%";
+document.body.appendChild(s);
+}
+
+</script>
+
+</body>
+</html>
