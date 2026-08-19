@@ -1,343 +1,1204 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Missão Galáctica ✨</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Para Tia Bibi 🎂</title>
 
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
 
 body{
-min-height:100vh;
-display:flex;
-justify-content:center;
-align-items:center;
-color:#fff;
-overflow:hidden;
-background:#000;
+    font-family:Arial, sans-serif;
+    overflow:hidden;
 }
 
-/* FUNDO IMAGEM */
-.bg{
-position:fixed;
-inset:0;
-background-image:url("https://images.unsplash.com/photo-1534796636912-3b95b3ab5986");
-background-size:cover;
-background-position:center;
-filter:brightness(.35) contrast(1.2);
-z-index:-3;
-transform:scale(1.1);
+/* =========================
+   TELA INICIAL
+========================= */
+
+.inicio{
+    width:100%;
+    height:100vh;
+
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+
+    text-align:center;
+
+    position:relative;
+    overflow:hidden;
+
+    background:
+        radial-gradient(circle at 20% 20%, #ffffff40 0 3px, transparent 4px),
+        radial-gradient(circle at 80% 30%, #ffffff40 0 4px, transparent 5px),
+        radial-gradient(circle at 40% 80%, #ffffff30 0 3px, transparent 4px),
+        linear-gradient(
+            135deg,
+            #ff758c,
+            #ff7eb3,
+            #c471ed,
+            #6a82fb
+        );
+
+    background-size:auto, auto, auto, 400% 400%;
+    animation:fundo 12s ease infinite;
 }
 
-/* overlay escuro */
-.overlay{
-position:fixed;
-inset:0;
-background:radial-gradient(circle,rgba(0,0,0,.4),rgba(0,0,0,.92));
-z-index:-2;
+@keyframes fundo{
+    0%{background-position:0% 50%}
+    50%{background-position:100% 50%}
+    100%{background-position:0% 50%}
 }
 
-/* STARS */
-.star{
-position:absolute;
-background:#fff;
-border-radius:50%;
-opacity:.6;
-animation:twinkle 3s infinite;
-}
-@keyframes twinkle{50%{opacity:.15}}
-
-/* START */
-.start{
-position:fixed;
-inset:0;
-display:flex;
-flex-direction:column;
-align-items:center;
-justify-content:center;
-background:rgba(0,0,0,.92);
-z-index:10;
-text-align:center;
-padding:20px;
-}
-.start h1{font-size:2.4rem;margin-bottom:10px}
-.start button{
-padding:12px 24px;
-border:none;
-border-radius:12px;
-background:#7c4dff;
-color:#fff;
-font-size:1.1rem;
-cursor:pointer;
-transition:.25s;
-}
-.start button:hover{transform:scale(1.05)}
-
-/* GAME */
-.container{
-width:100%;
-max-width:520px;
-text-align:center;
-padding:20px;
+.inicio::before{
+    content:"";
+    position:absolute;
+    width:350px;
+    height:350px;
+    background:#ffffff30;
+    border-radius:50%;
+    filter:blur(80px);
+    top:-100px;
+    left:-100px;
 }
 
-.progress{margin-bottom:10px}
-
-.game{
-display:grid;
-grid-template-columns:repeat(4,1fr);
-gap:10px;
-margin-top:15px;
+.inicio::after{
+    content:"";
+    position:absolute;
+    width:300px;
+    height:300px;
+    background:#ffeb3b40;
+    border-radius:50%;
+    filter:blur(80px);
+    bottom:-100px;
+    right:-80px;
 }
 
-.card{
-height:75px;
-border-radius:14px;
-background:rgba(255,255,255,.08);
-display:flex;
-align-items:center;
-justify-content:center;
-font-size:1.8rem;
-cursor:pointer;
-transition:.2s;
-backdrop-filter:blur(6px);
-}
-.card:hover{transform:scale(1.05)}
-.card.flipped{background:rgba(255,255,255,.2)}
-.card.matched{background:rgba(0,255,140,.25);pointer-events:none}
-
-/* MSG */
-.msg{
-margin-top:12px;
-padding:10px;
-border-radius:10px;
-background:rgba(255,255,255,.08);
-min-height:50px;
-display:flex;
-align-items:center;
-justify-content:center;
+.conteudo{
+    position:relative;
+    z-index:5;
+    padding:25px;
+    animation:entrada 1s ease;
 }
 
-/* POPUP ACERTO */
-.popup{
-position:fixed;
-top:50%;
-left:50%;
-transform:translate(-50%,-50%) scale(.5);
-background:rgba(0,0,0,.85);
-padding:20px 30px;
-border-radius:15px;
-font-size:1.4rem;
-text-align:center;
-opacity:0;
-transition:.25s;
-z-index:999;
-border:2px solid #7c4dff;
-}
-.popup.show{
-opacity:1;
-transform:translate(-50%,-50%) scale(1.2);
+@keyframes entrada{
+    from{
+        opacity:0;
+        transform:translateY(30px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
 }
 
-/* FINAL */
+.bolo{
+    font-size:clamp(5rem,25vw,9rem);
+    animation:flutuar 3s ease-in-out infinite;
+    filter:drop-shadow(0 15px 20px rgba(0,0,0,.2));
+}
+
+@keyframes flutuar{
+    0%,100%{transform:translateY(0)}
+    50%{transform:translateY(-15px)}
+}
+
+.titulo{
+    color:white;
+    font-size:clamp(2.5rem,10vw,5rem);
+    font-weight:900;
+    text-shadow:0 5px 20px rgba(0,0,0,.25);
+    margin:10px 0;
+}
+
+.descricao{
+    color:white;
+    font-size:clamp(1rem,4vw,1.3rem);
+    max-width:500px;
+    line-height:1.6;
+    margin-bottom:30px;
+}
+
+.comecar{
+    border:none;
+    padding:16px 45px;
+    border-radius:50px;
+    background:white;
+    color:#ff4f81;
+    font-size:1.2rem;
+    font-weight:bold;
+    cursor:pointer;
+    box-shadow:0 10px 30px rgba(0,0,0,.25);
+    transition:.3s;
+}
+
+.comecar:hover{
+    transform:translateY(-4px) scale(1.05);
+}
+
+.comecar:active{
+    transform:scale(.95);
+}
+
+
+/* =========================
+   BALÕES
+========================= */
+
+.balao{
+    position:absolute;
+    font-size:4rem;
+    animation:baloes 6s linear infinite;
+    opacity:.8;
+}
+
+.b1{
+    left:5%;
+    bottom:-100px;
+}
+
+.b2{
+    left:25%;
+    bottom:-150px;
+    animation-delay:2s;
+}
+
+.b3{
+    right:20%;
+    bottom:-120px;
+    animation-delay:4s;
+}
+
+.b4{
+    right:5%;
+    bottom:-100px;
+    animation-delay:1s;
+}
+
+@keyframes baloes{
+    0%{
+        transform:translateY(0) rotate(-5deg);
+    }
+
+    100%{
+        transform:translateY(-120vh) rotate(10deg);
+    }
+}
+
+
+/* =========================
+   JOGO
+========================= */
+
+.jogo{
+    display:none;
+
+    width:100%;
+    min-height:100vh;
+
+    padding:25px;
+
+    text-align:center;
+
+    background:
+        radial-gradient(circle at 10% 10%, #ffffff40 0 3px, transparent 4px),
+        radial-gradient(circle at 90% 20%, #ffffff40 0 4px, transparent 5px),
+        linear-gradient(
+            135deg,
+            #ff9a9e,
+            #fad0c4,
+            #fbc2eb
+        );
+}
+
+.jogo.ativo{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+}
+
+.jogo h1{
+    color:white;
+    font-size:clamp(2rem,8vw,3.5rem);
+    margin-top:20px;
+    text-shadow:0 4px 10px #0003;
+}
+
+.subtitulo{
+    color:white;
+    margin:8px 0 15px;
+}
+
+.contador{
+    background:white;
+    color:#ff4f81;
+    padding:10px 20px;
+    border-radius:30px;
+    font-weight:bold;
+    margin-bottom:20px;
+}
+
+.tabuleiro{
+    width:min(90vw,500px);
+
+    display:grid;
+
+    grid-template-columns:repeat(4,1fr);
+
+    gap:12px;
+}
+
+.carta{
+    aspect-ratio:1;
+    perspective:800px;
+    cursor:pointer;
+}
+
+.interna{
+    width:100%;
+    height:100%;
+
+    position:relative;
+
+    transition:transform .5s;
+
+    transform-style:preserve-3d;
+}
+
+.carta.virada .interna{
+    transform:rotateY(180deg);
+}
+
+.frente,
+.verso{
+    position:absolute;
+
+    width:100%;
+    height:100%;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    border-radius:18px;
+
+    backface-visibility:hidden;
+}
+
+.frente{
+    background:
+        linear-gradient(
+            135deg,
+            #ff4f81,
+            #ff758c
+        );
+
+    color:white;
+
+    font-size:2rem;
+
+    box-shadow:0 6px 15px #0003;
+}
+
+.verso{
+    background:white;
+
+    transform:rotateY(180deg);
+
+    font-size:clamp(2rem,8vw,3rem);
+
+    box-shadow:0 6px 15px #0002;
+}
+
+.carta.acertada .verso{
+    background:#fff3a6;
+}
+
+
+/* =========================
+   MENSAGEM DE CADA PAR
+========================= */
+
+.mensagem-overlay{
+
+    position:fixed;
+
+    inset:0;
+
+    background:rgba(30,10,40,.55);
+
+    backdrop-filter:blur(5px);
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    opacity:0;
+
+    pointer-events:none;
+
+    transition:.4s;
+
+    z-index:50;
+
+    padding:25px;
+}
+
+.mensagem-overlay.mostrar{
+
+    opacity:1;
+
+    pointer-events:auto;
+}
+
+.caixa-mensagem{
+
+    width:min(90%,500px);
+
+    background:white;
+
+    border-radius:28px;
+
+    padding:35px 25px;
+
+    text-align:center;
+
+    box-shadow:0 20px 60px rgba(0,0,0,.3);
+
+    transform:scale(.8) translateY(30px);
+
+    transition:.4s;
+}
+
+.mensagem-overlay.mostrar
+.caixa-mensagem{
+
+    transform:scale(1) translateY(0);
+}
+
+.icone-mensagem{
+
+    font-size:4rem;
+
+    margin-bottom:15px;
+}
+
+.caixa-mensagem h2{
+
+    color:#ff4f81;
+
+    font-size:1.8rem;
+
+    margin-bottom:15px;
+}
+
+.caixa-mensagem p{
+
+    color:#555;
+
+    font-size:1.1rem;
+
+    line-height:1.6;
+
+    margin-bottom:25px;
+}
+
+.continuar{
+
+    border:none;
+
+    background:
+        linear-gradient(
+            135deg,
+            #ff4f81,
+            #c471ed
+        );
+
+    color:white;
+
+    padding:13px 30px;
+
+    border-radius:30px;
+
+    font-size:1rem;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+    transition:.3s;
+}
+
+.continuar:hover{
+
+    transform:scale(1.05);
+}
+
+
+/* =========================
+   TELA FINAL
+========================= */
+
 .final{
-position:fixed;
-inset:0;
-background:rgba(0,0,0,.95);
-display:none;
-flex-direction:column;
-align-items:center;
-justify-content:center;
-text-align:center;
-padding:25px;
-}
-.final h1{font-size:3rem;margin-bottom:10px}
-.final p{
-max-width:700px;
-line-height:1.8;
-font-size:1.15rem;
+
+    display:none;
+
+    min-height:100vh;
+
+    width:100%;
+
+    justify-content:center;
+
+    align-items:center;
+
+    flex-direction:column;
+
+    text-align:center;
+
+    padding:25px;
+
+    background:
+        radial-gradient(circle at 20% 20%, #ffffff35 0 4px, transparent 5px),
+        radial-gradient(circle at 80% 30%, #ffffff35 0 4px, transparent 5px),
+        linear-gradient(
+            135deg,
+            #ff758c,
+            #ff7eb3,
+            #c471ed,
+            #6a82fb
+        );
+
+    background-size:auto, auto, 400% 400%;
+
+    animation:fundo 12s ease infinite;
+
+    color:white;
 }
 
-/* CONFETTI */
-.confetti{
-position:fixed;
-top:-10px;
-width:8px;
-height:8px;
-animation:fall linear forwards;
+.final.ativo{
+    display:flex;
 }
-@keyframes fall{
-to{transform:translateY(110vh) rotate(720deg);}
+
+.final .bolo{
+    font-size:clamp(5rem,25vw,9rem);
 }
+
+.final h2{
+
+    font-size:
+        clamp(2.5rem,10vw,5rem);
+
+    margin:10px 0;
+
+    text-shadow:
+        0 5px 15px rgba(0,0,0,.2);
+}
+
+.final p{
+
+    max-width:650px;
+
+    font-size:clamp(1.05rem,4vw,1.3rem);
+
+    line-height:1.7;
+}
+
+
+/* =========================
+   CONFETES
+========================= */
+
+.confete{
+
+    position:fixed;
+
+    top:-20px;
+
+    width:10px;
+
+    height:18px;
+
+    z-index:100;
+
+    animation:cair linear forwards;
+}
+
+@keyframes cair{
+
+    to{
+        transform:
+            translateY(110vh)
+            rotate(720deg);
+    }
+}
+
+
+/* =========================
+   CELULAR
+========================= */
+
+@media(max-width:400px){
+
+    .tabuleiro{
+        gap:8px;
+    }
+
+    .frente,
+    .verso{
+        border-radius:12px;
+    }
+
+    .caixa-mensagem{
+        padding:28px 20px;
+    }
+
+}
+
 </style>
 </head>
 
 <body>
 
-<div class="bg"></div>
-<div class="overlay"></div>
 
-<div class="start" id="start">
-<h1>🌌 Missão Galáctica</h1>
-<p style="opacity:.7;margin-bottom:15px">Encontre os pares e desbloqueie a surpresa</p>
-<button onclick="startGame()">INICIAR</button>
+<!-- =====================================================
+     TELA INICIAL
+===================================================== -->
+
+<section class="inicio" id="inicio">
+
+    <div class="balao b1">🎈</div>
+    <div class="balao b2">🎈</div>
+    <div class="balao b3">🎈</div>
+    <div class="balao b4">🎈</div>
+
+    <div class="conteudo">
+
+        <div class="bolo">
+            🎂
+        </div>
+
+        <h1 class="titulo">
+            Uma surpresa!
+        </h1>
+
+        <p class="descricao">
+
+            Tia Bibi, prepare-se para
+            uma pequena surpresa de aniversário.
+
+            <br>
+
+            Primeiro você precisa encontrar
+            todos os pares! 🎁
+
+        </p>
+
+        <button
+            class="comecar"
+            onclick="comecarJogo()"
+        >
+            Começar 🎉
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     JOGO
+===================================================== -->
+
+<section class="jogo" id="jogo">
+
+    <h1>
+        🎂 Jogo da Memória
+    </h1>
+
+    <p class="subtitulo">
+        Encontre todos os pares, Tia Bibi!
+    </p>
+
+    <div class="contador">
+
+        Pares encontrados:
+
+        <span id="contador">
+            0
+        </span>
+
+        / 8
+
+    </div>
+
+    <div
+        class="tabuleiro"
+        id="tabuleiro"
+    ></div>
+
+</section>
+
+
+<!-- =====================================================
+     MENSAGEM
+===================================================== -->
+
+<div
+    class="mensagem-overlay"
+    id="mensagemOverlay"
+>
+
+    <div class="caixa-mensagem">
+
+        <div
+            class="icone-mensagem"
+            id="iconeMensagem"
+        >
+            🎉
+        </div>
+
+        <h2 id="tituloMensagem">
+            Par encontrado!
+        </h2>
+
+        <p id="textoMensagem">
+            Muito bem!
+        </p>
+
+        <button
+            class="continuar"
+            onclick="fecharMensagem()"
+        >
+            Continuar 💖
+        </button>
+
+    </div>
+
 </div>
 
-<div class="container">
-<div class="progress" id="progress">0 / 8 pares</div>
-<div class="game" id="game"></div>
-<div class="msg" id="msg">Clique para começar</div>
-</div>
 
-<div class="popup" id="popup"></div>
+<!-- =====================================================
+     TELA FINAL
+===================================================== -->
 
-<div class="final" id="final">
-<h1>🎉 Feliz Aniversário, Prima! 🎉</h1>
+<section
+    class="final"
+    id="final"
+>
 
-<p>
-Hoje é um dia muito especial, porque você completa <strong>16 anos</strong>. 💜✨
-<br><br>
+    <div class="bolo">
+        🎂
+    </div>
 
-Parabéns por mais um ano de vida! Que Deus continue iluminando cada passo do seu caminho, enchendo sua vida de saúde, felicidade, paz e muitas conquistas.
+    <h2>
+        Feliz Aniversário, Tia Bibi! 🎉
+    </h2>
 
-Você é uma pessoa muito especial e merece viver momentos inesquecíveis, realizar seus sonhos e receber todo o carinho do mundo. Nunca deixe de acreditar em você e no seu potencial, porque um futuro incrível espera por você.
+    <p>
 
-Que este novo ciclo seja cheio de sorrisos, novas experiências, amizades verdadeiras e muitas bênçãos. Aproveite cada momento dos seus 16 anos e nunca perca esse brilho que faz você ser quem é.
+        Obrigado por sempre se preocupar
+        comigo, por cuidar de mim e por
+        estar ao meu lado.
 
-Obrigado por chegar até o final dessa pequena missão galáctica. Ela foi feita especialmente para você, como uma forma diferente de dizer o quanto desejo que o seu aniversário seja incrível.
+        <br><br>
 
-🎂 Feliz aniversário, prima! 🎂
+        Sou muito grato por ter você
+        na minha vida. 💖
 
-Que Deus abençoe sempre a sua vida e que todos os seus sonhos possam se realizar. 💜🚀✨
+        <br><br>
 
-<br><br>
+        Que seu aniversário seja cheio
+        de alegria, carinho, felicidade
+        e momentos inesquecíveis.
 
-<strong>Com carinho,<br>Seu primo, Ronilson.</strong>
-</p>
-</div>
+        <br><br>
+
+        <strong>
+            Feliz aniversário, Tia Bibi! 🥳🎈
+        </strong>
+
+    </p>
+
+</section>
+
 
 <script>
 
-const emojis=["⭐","⭐","🌌","🌌","🎂","🎂","🎉","🎉","🚀","🚀","💜","💜","🎁","🎁","✨","✨"];
 
-const msgs={
-"⭐":"Você ilumina tudo ao redor.",
-"🌌":"Você é o próprio universo.",
-"🎂":"Hoje é seu dia!",
-"🎉":"Festa liberada!",
-"🚀":"Você vai muito longe.",
-"💜":"Você é especial.",
-"🎁":"Surpresa boa chegando.",
-"✨":"Nunca pare de brilhar."
-};
+/* =====================================================
+   CARTAS
+===================================================== */
 
-let first=null, second=null, lock=false, pairs=0;
+const emojis = [
 
-function startGame(){
-document.getElementById("start").style.display="none";
-createBoard();
+    "🎂",
+    "🎁",
+    "🎈",
+    "🥳",
+    "🍰",
+    "🎉",
+    "💖",
+    "⭐"
+
+];
+
+let cartas = [
+    ...emojis,
+    ...emojis
+];
+
+
+/* =====================================================
+   MENSAGENS PERSONALIZADAS
+===================================================== */
+
+const mensagens = [
+
+    {
+        icone:"🎂",
+        titulo:"Esse é para você!",
+        texto:"Tia Bibi, essa pequena surpresa foi feita especialmente para você."
+    },
+
+    {
+        icone:"💖",
+        titulo:"Obrigado por tudo!",
+        texto:"Obrigado por sempre se preocupar comigo e por querer o meu bem."
+    },
+
+    {
+        icone:"🫶",
+        titulo:"Sempre ao meu lado",
+        texto:"Mesmo nos momentos difíceis, você sempre esteve ao meu lado."
+    },
+
+    {
+        icone:"🌷",
+        titulo:"Você é especial",
+        texto:"Sua presença faz diferença na minha vida e eu sou muito grato por isso."
+    },
+
+    {
+        icone:"✨",
+        titulo:"Um carinho especial",
+        texto:"Cada par que você encontra é uma pequena lembrança do quanto você é importante para mim."
+    },
+
+    {
+        icone:"🎁",
+        titulo:"Mais uma surpresa!",
+        texto:"Espero que você goste dessa pequena homenagem que preparei para você."
+    },
+
+    {
+        icone:"🥰",
+        titulo:"Obrigado, Tia Bibi!",
+        texto:"Obrigado por todo o carinho, cuidado e por nunca deixar de estar comigo."
+    },
+
+    {
+        icone:"🎉",
+        titulo:"Você conseguiu!",
+        texto:"Todos os pares foram encontrados! Agora chegou a hora da sua verdadeira surpresa."
+    }
+
+];
+
+
+let primeira = null;
+let segunda = null;
+
+let bloqueado = false;
+
+let pares = 0;
+
+let mensagemAtual = 0;
+
+
+/* =====================================================
+   COMEÇAR
+===================================================== */
+
+function comecarJogo(){
+
+    document
+        .getElementById("inicio")
+        .style.display="none";
+
+    document
+        .getElementById("jogo")
+        .classList.add("ativo");
+
+    criarJogo();
+
 }
 
-function createBoard(){
-const game=document.getElementById("game");
-game.innerHTML="";
-pairs=0;
-update();
 
-emojis.sort(()=>Math.random()-0.5);
+/* =====================================================
+   EMBARALHAR
+===================================================== */
 
-emojis.forEach(e=>{
-const c=document.createElement("div");
-c.className="card";
-c.dataset.emoji=e;
-c.textContent="❓";
-c.onclick=()=>flip(c);
-game.appendChild(c);
-});
-}
+function embaralhar(){
 
-function flip(card){
-if(lock || card===first) return;
-
-card.textContent=card.dataset.emoji;
-card.classList.add("flipped");
-
-if(!first){
-first=card;
-return;
-}
-
-second=card;
-lock=true;
-
-if(first.dataset.emoji===second.dataset.emoji){
-
-first.classList.add("matched");
-second.classList.add("matched");
-
-pairs++;
-update();
-showPopup(msgs[first.dataset.emoji]);
-
-reset();
-
-if(pairs===8) setTimeout(end,900);
-
-}else{
-
-setTimeout(()=>{
-first.textContent="❓";
-second.textContent="❓";
-first.classList.remove("flipped");
-second.classList.remove("flipped");
-reset();
-},700);
+    cartas.sort(
+        () =>
+            Math.random() - .5
+    );
 
 }
+
+
+/* =====================================================
+   CRIAR TABULEIRO
+===================================================== */
+
+function criarJogo(){
+
+    const tabuleiro =
+        document.getElementById(
+            "tabuleiro"
+        );
+
+    tabuleiro.innerHTML="";
+
+    embaralhar();
+
+    cartas.forEach(
+        emoji => {
+
+            const carta =
+                document.createElement(
+                    "div"
+                );
+
+            carta.className="carta";
+
+            carta.dataset.valor =
+                emoji;
+
+            carta.innerHTML=`
+
+                <div class="interna">
+
+                    <div class="frente">
+                        🎁
+                    </div>
+
+                    <div class="verso">
+                        ${emoji}
+                    </div>
+
+                </div>
+
+            `;
+
+            carta.onclick =
+                () => virar(carta);
+
+            tabuleiro.appendChild(
+                carta
+            );
+
+        }
+    );
+
 }
 
-function reset(){
-first=null;
-second=null;
-lock=false;
+
+/* =====================================================
+   VIRAR CARTA
+===================================================== */
+
+function virar(carta){
+
+    if(
+
+        bloqueado ||
+
+        carta === primeira ||
+
+        carta.classList.contains(
+            "acertada"
+        )
+
+    ){
+
+        return;
+
+    }
+
+
+    carta.classList.add(
+        "virada"
+    );
+
+
+    if(!primeira){
+
+        primeira = carta;
+
+        return;
+
+    }
+
+
+    segunda = carta;
+
+    verificar();
+
 }
 
-function update(){
-document.getElementById("progress").innerText=`${pairs} / 8 pares`;
+
+/* =====================================================
+   VERIFICAR PAR
+===================================================== */
+
+function verificar(){
+
+    const acertou =
+
+        primeira.dataset.valor ===
+        segunda.dataset.valor;
+
+
+    if(acertou){
+
+        primeira.classList.add(
+            "acertada"
+        );
+
+        segunda.classList.add(
+            "acertada"
+        );
+
+
+        pares++;
+
+
+        document
+            .getElementById(
+                "contador"
+            )
+            .textContent = pares;
+
+
+        primeira = null;
+        segunda = null;
+
+
+        /* Mostrar mensagem */
+
+        mensagemAtual = pares - 1;
+
+        mostrarMensagem();
+
+
+    }
+
+    else{
+
+        bloqueado = true;
+
+
+        setTimeout(
+
+            () => {
+
+                primeira
+                    .classList
+                    .remove("virada");
+
+                segunda
+                    .classList
+                    .remove("virada");
+
+
+                primeira = null;
+
+                segunda = null;
+
+                bloqueado = false;
+
+            },
+
+            900
+
+        );
+
+    }
+
 }
 
-function showPopup(text){
-const p=document.getElementById("popup");
-p.innerText=text;
-p.classList.add("show");
 
-setTimeout(()=>p.classList.remove("show"),900);
+/* =====================================================
+   MOSTRAR MENSAGEM
+===================================================== */
+
+function mostrarMensagem(){
+
+    const mensagem =
+        mensagens[mensagemAtual];
+
+
+    document
+        .getElementById(
+            "iconeMensagem"
+        )
+        .textContent =
+            mensagem.icone;
+
+
+    document
+        .getElementById(
+            "tituloMensagem"
+        )
+        .textContent =
+            mensagem.titulo;
+
+
+    document
+        .getElementById(
+            "textoMensagem"
+        )
+        .textContent =
+            mensagem.texto;
+
+
+    document
+        .getElementById(
+            "mensagemOverlay"
+        )
+        .classList.add(
+            "mostrar"
+        );
+
 }
 
-function end(){
-document.getElementById("final").style.display="flex";
 
-for(let i=0;i<200;i++){
-const c=document.createElement("div");
-c.className="confetti";
-c.style.left=Math.random()*100+"vw";
-c.style.background=`hsl(${Math.random()*360},100%,50%)`;
-c.style.animationDuration=(Math.random()*3+2)+"s";
-document.body.appendChild(c);
-}
+/* =====================================================
+   FECHAR MENSAGEM
+===================================================== */
+
+function fecharMensagem(){
+
+    document
+        .getElementById(
+            "mensagemOverlay"
+        )
+        .classList.remove(
+            "mostrar"
+        );
+
+
+    if(pares === 8){
+
+        setTimeout(
+            finalizar,
+            500
+        );
+
+    }
+
 }
 
-/* estrelas */
-for(let i=0;i<120;i++){
-const s=document.createElement("div");
-s.className="star";
-let size=Math.random()*3;
-s.style.width=size+"px";
-s.style.height=size+"px";
-s.style.left=Math.random()*100+"%";
-s.style.top=Math.random()*100+"%";
-document.body.appendChild(s);
+
+/* =====================================================
+   FINAL
+===================================================== */
+
+function finalizar(){
+
+    document
+        .getElementById(
+            "jogo"
+        )
+        .style.display =
+            "none";
+
+
+    document
+        .getElementById(
+            "final"
+        )
+        .classList.add(
+            "ativo"
+        );
+
+
+    criarConfetes();
+
+}
+
+
+/* =====================================================
+   CONFETES
+===================================================== */
+
+function criarConfetes(){
+
+    for(
+        let i=0;
+        i<120;
+        i++
+    ){
+
+        const confete =
+            document.createElement(
+                "div"
+            );
+
+
+        confete.className =
+            "confete";
+
+
+        confete.style.left =
+            Math.random()*100 +
+            "vw";
+
+
+        confete.style.background =
+            `hsl(
+                ${Math.random()*360},
+                90%,
+                60%
+            )`;
+
+
+        confete.style.animationDuration =
+            (2 + Math.random()*4) +
+            "s";
+
+
+        confete.style.animationDelay =
+            Math.random()*2 +
+            "s";
+
+
+        document.body.appendChild(
+            confete
+        );
+
+
+        setTimeout(
+            () => confete.remove(),
+            7000
+        );
+
+    }
+
 }
 
 </script>
